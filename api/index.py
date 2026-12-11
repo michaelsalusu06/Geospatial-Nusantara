@@ -18,6 +18,8 @@ from fastapi.staticfiles import StaticFiles
 # Resolve data path relative to this file so it works reliably in Vercel's serverless runtime
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "data" / "env_metrics.json"
+if not DATA_PATH.exists():
+    DATA_PATH = Path.cwd() / "api" / "data" / "env_metrics.json"
 PUBLIC_DIR = BASE_DIR.parent / "public"
 
 with DATA_PATH.open("r", encoding="utf-8") as fh:
@@ -43,6 +45,7 @@ app = FastAPI(
     title="Nusantara Land & Climate Explorer API",
     description="Open provincial Food, Land, and Water environmental metrics for Indonesia (2015–2024).",
     version="1.0.0",
+    redirect_slashes=False,
 )
 
 app.add_middleware(
@@ -118,6 +121,7 @@ def build_province_rows(year: int, metric: str) -> List[Dict[str, Any]]:
 
 
 @app.get("/api/health")
+@app.get("/api/index")
 def health_check() -> Dict[str, Any]:
     return {
         "status": "ok",

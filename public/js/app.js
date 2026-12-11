@@ -521,21 +521,19 @@ async function init() {
 
   setMapLoading(true);
   try {
-    const [geojson, summary] = await Promise.all([
-      fetchGeoJSON(),
-      fetchSummary(state.year, state.metric),
-    ]);
+    const geojson = await fetchGeoJSON();
+    mapInstance.loadGeoJSON(geojson);
 
+    const summary = await fetchSummary(state.year, state.metric);
     state.summary = summary;
     state.provincesCatalog = summary.provinces;
 
-    mapInstance.loadGeoJSON(geojson);
     mapInstance.updateData(summary);
     renderNationalHeader(summary);
     renderOverviewPanel(summary);
     hideError();
   } catch (err) {
-    showError(`Initialization failed: ${err.message}`);
+    showError(`Unable to load live API data: ${err.message}`);
   } finally {
     setMapLoading(false);
     notifyMapResize();

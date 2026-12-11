@@ -214,6 +214,39 @@
   margin-bottom: 0.25rem;
 }
 
+@media (max-width: 640px) {
+  .map-legend {
+    min-width: 136px;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.68rem;
+  }
+
+  .map-legend-title {
+    font-size: 0.72rem;
+  }
+
+  .map-legend-subtitle {
+    font-size: 0.62rem;
+    margin-bottom: 0.32rem;
+  }
+
+  .map-compare-hint {
+    top: 62px;
+    left: 12px;
+    right: 12px;
+    font-size: 0.72rem;
+    padding: 0.4rem 0.65rem;
+  }
+
+  .atlas-label-lg span {
+    font-size: 12px;
+  }
+
+  .atlas-label-md span {
+    font-size: 10.5px;
+  }
+}
+
 .tooltip-val {
   font-variant-numeric: tabular-nums;
 }

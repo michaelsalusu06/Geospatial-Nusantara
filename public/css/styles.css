@@ -64,6 +64,7 @@ body {
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 button,
@@ -314,6 +315,7 @@ body.page-home-active .site-nav:not(.is-scrolled) {
 .hero-stage {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -3762,7 +3764,7 @@ code {
 }
 
 /* ==========================================================================
-   Responsive
+   Responsive (Large Tablets, Small Laptops, Tablets, Mobile & Small Phones)
    ========================================================================== */
 
 @media (max-width: 1200px) {
@@ -3773,18 +3775,63 @@ code {
   .pillars-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .bento-tile {
+    padding: 24px 26px;
+  }
+
+  .story-spread {
+    gap: 36px;
+  }
+
+  .dash-split {
+    grid-template-columns: minmax(320px, 38%) minmax(0, 1fr);
+  }
+
+  .dash-split-left {
+    padding: calc(var(--nav-h) + 32px) 34px 40px;
+  }
+
+  .values-carousel-layout {
+    grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+    gap: 40px;
+  }
 }
 
 @media (max-width: 1024px) {
-  .dash-split {
+  .home-editorial,
+  .about-cinema,
+  .story-spread-section,
+  .values-carousel-section,
+  .home-api-section,
+  .home-methodology-section {
+    min-height: auto;
+  }
+
+  /* Stacked Dashboard on Tablet & Mobile */
+  .dash-split,
+  .dash-split.is-sidebar-collapsed {
     grid-template-columns: 1fr;
     min-height: auto;
   }
 
-  .dash-split-left {
-    padding: 40px 24px 32px;
+  .dash-split-left,
+  .dash-split.is-sidebar-collapsed .dash-split-left {
+    padding: calc(var(--nav-h) + 28px) 24px 32px;
     border-right: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .dash-sidebar-toggle {
+    display: none;
+  }
+
+  .dash-stage-workspace .map-search {
+    top: 14px;
+    left: 14px;
+    width: min(320px, calc(100% - 76px));
   }
 
   .dash-split-right,
@@ -3792,7 +3839,7 @@ code {
   .dash-stage-workspace .dash-map-card,
   .dash-stage-workspace .dash-map-card .map-section,
   .dash-stage-workspace .dash-map-card .map-canvas {
-    min-height: 580px;
+    min-height: 540px;
   }
 
   .dash-stage-workspace.show-panel .dash-side-panel {
@@ -3802,29 +3849,45 @@ code {
     border-radius: 0;
   }
 
+  .dash-stage-workspace.panel-only .dash-side-panel {
+    min-height: auto;
+    padding: 28px 24px;
+  }
+
   .values-carousel-layout {
     grid-template-columns: 1fr;
     gap: 28px;
-    padding-left: 20px;
+    padding-left: 24px;
   }
 
   .values-left {
-    padding-right: 20px;
+    padding-right: 24px;
     gap: 20px;
   }
 
   .value-card {
-    flex: 0 0 295px;
-    min-height: 320px;
+    flex: 0 0 300px;
+    min-height: 330px;
+    padding: 36px 28px 34px;
+  }
+
+  .value-emblem {
+    margin-bottom: 26px;
+    transform: scale(1.06);
   }
 
   .story-spread {
     grid-template-columns: 1fr;
     gap: 32px;
+    min-height: auto;
+  }
+
+  .story-col-left {
+    gap: 28px;
   }
 
   .story-col-media {
-    min-height: 360px;
+    min-height: 340px;
     max-height: 440px;
   }
 
@@ -3836,8 +3899,8 @@ code {
   .cinema-col {
     border-right: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-    padding: 24px 24px 28px;
-    gap: 20px;
+    padding: 22px 24px 26px;
+    gap: 16px;
   }
 
   .cinema-col:last-child {
@@ -3846,8 +3909,8 @@ code {
 
   .about-cinema-top {
     flex-direction: column;
-    padding: 48px 24px 32px;
-    gap: 20px;
+    padding: 44px 24px 32px;
+    gap: 18px;
   }
 
   .cinema-statement p {
@@ -3909,13 +3972,24 @@ code {
 }
 
 @media (max-width: 820px) {
+  .tech-notes {
+    margin-top: 40px;
+    padding-top: 32px;
+  }
+
   .tech-notes-grid {
     grid-template-columns: 1fr;
   }
 
+  .method-stack-tray {
+    padding: 8px;
+    border-radius: 18px;
+  }
+
   .method-stack-card {
     grid-template-columns: 1fr;
-    height: 98px;
+    height: auto;
+    min-height: 84px;
   }
 
   .method-stack-card:not(.is-active) .method-card-visual {
@@ -3927,7 +4001,12 @@ code {
   }
 
   .method-stack-card.is-active .method-card-visual {
-    min-height: 190px;
+    height: 220px;
+    min-height: 220px;
+  }
+
+  .method-card-info {
+    padding: 18px 20px 20px;
   }
 
   .nav-links,
@@ -3939,24 +4018,66 @@ code {
     display: grid;
   }
 
+  .mobile-nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
   .site-nav-inner {
     grid-template-columns: 1fr auto;
     padding: 0 18px;
   }
 
   .container {
-    padding: 0 16px;
+    padding: 0 18px;
+  }
+
+  .hero-center {
+    padding: 16px 20px 10vh;
   }
 
   .hero-bottom-band {
     grid-template-columns: 1fr;
     text-align: center;
     gap: 12px;
-    padding: 32px 20px 22px;
+    padding: 32px 20px 24px;
   }
 
   .hero-bottom-right {
     justify-content: center;
+  }
+
+  .home-api-section,
+  .home-methodology-section,
+  .story-spread-section,
+  .values-carousel-section {
+    padding: calc(var(--nav-h) + 28px) 0 56px;
+  }
+
+  .api-hero-rect {
+    padding: 24px 22px;
+    gap: 18px;
+  }
+
+  .api-bento-card {
+    min-height: auto;
+    padding: 24px 22px;
+    gap: 18px;
+  }
+
+  .api-inspector {
+    padding: 18px 18px;
+  }
+
+  .api-inspector-head {
+    flex-wrap: wrap;
+  }
+
+  .code-preview {
+    padding: 14px 16px;
+    font-size: 0.72rem;
+    max-height: 280px;
   }
 
   .about-metrics-grid,
@@ -3966,8 +4087,38 @@ code {
 }
 
 @media (max-width: 640px) {
+  :root {
+    --nav-h: 60px;
+  }
+
+  .container {
+    padding: 0 14px;
+  }
+
+  .hero-headline {
+    font-size: clamp(2.15rem, 9.2vw, 3.2rem);
+  }
+
+  .hero-lead-copy {
+    font-size: 0.86rem;
+  }
+
+  .home-editorial {
+    padding: calc(var(--nav-h) + 22px) 0 44px;
+  }
+
+  .bento-header {
+    margin-bottom: 24px;
+  }
+
   .bento-grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .bento-tile {
+    padding: 22px 20px;
+    border-radius: 16px;
   }
 
   .bento-photo-tall,
@@ -3982,7 +4133,112 @@ code {
 
   .bento-photo-tall,
   .bento-photo-wide {
-    min-height: 220px;
+    min-height: 210px;
+    max-height: 260px;
+  }
+
+  .about-cinema-top {
+    padding: 34px 16px 24px;
+  }
+
+  .cinema-col {
+    padding: 18px 16px 22px;
+  }
+
+  .cinema-col-head {
+    flex-wrap: wrap;
+  }
+
+  .story-col-media {
+    min-height: 260px;
+    max-height: 340px;
+    border-radius: 16px;
+  }
+
+  .values-carousel-layout {
+    padding-left: 14px;
+  }
+
+  .values-left {
+    padding-right: 14px;
+  }
+
+  .values-track {
+    gap: 14px;
+    padding-right: 20px;
+  }
+
+  .value-card {
+    flex: 0 0 min(84vw, 300px);
+    min-height: 280px;
+    padding: 28px 22px;
+    border-radius: 16px;
+  }
+
+  .value-emblem {
+    margin-bottom: 20px;
+    transform: scale(0.95);
+  }
+
+  /* Dashboard & Map on Phones */
+  .dash-split-left,
+  .dash-split.is-sidebar-collapsed .dash-split-left {
+    padding: calc(var(--nav-h) + 22px) 16px 26px;
+    gap: 24px;
+  }
+
+  .dash-headline {
+    font-size: clamp(1.9rem, 8vw, 2.4rem);
+  }
+
+  .dash-select,
+  .search-input,
+  .tool-select {
+    font-size: 16px; /* Prevents iOS Safari zoom on input focus */
+  }
+
+  .dash-national-bar {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .dash-split-right,
+  .dash-stage-workspace,
+  .dash-stage-workspace .dash-map-card,
+  .dash-stage-workspace .dash-map-card .map-section,
+  .dash-stage-workspace .dash-map-card .map-canvas {
+    min-height: 440px;
+    height: 62vh;
+    max-height: 540px;
+  }
+
+  .dash-stage-workspace.panel-only,
+  .dash-stage-workspace.show-panel {
+    height: auto;
+    max-height: none;
+  }
+
+  .dash-stage-workspace.panel-only .dash-side-panel {
+    padding: 20px 14px 28px;
+  }
+
+  .dash-stage-workspace.panel-only .rankings-card {
+    padding: 14px 12px;
+  }
+
+  .dash-stage-workspace .map-search {
+    top: 12px;
+    left: 12px;
+    width: calc(100% - 66px);
+  }
+
+  .dash-stage-workspace .dash-map-card .leaflet-top.leaflet-left .leaflet-control {
+    margin-top: 12px;
+    margin-right: 12px;
+  }
+
+  .chart-container {
+    height: 210px;
   }
 
   .toolbar {
@@ -3993,18 +4249,65 @@ code {
     flex-wrap: wrap;
   }
 
-  .map-card,
-  .map-card .map-section,
-  .map-card .map-canvas {
-    min-height: 460px;
-  }
-
   .kpi-grid,
   .compare-summary {
     grid-template-columns: 1fr;
   }
 
-  .map-click-hint {
-    display: none;
+  .editorial-header-actions {
+    width: 100%;
+  }
+
+  .editorial-header-actions .about-btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .api-standard-card,
+  .tech-note-card {
+    padding: 18px 18px;
+  }
+
+  .method-header {
+    margin-bottom: 28px;
+  }
+
+  .method-stack-card.is-active .method-card-visual {
+    height: 190px;
+    min-height: 190px;
+  }
+
+  .method-cta-pill {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .site-footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 420px) {
+  .dash-util-row .dash-pill-btn {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 0;
+  }
+
+  .dash-util-row .dash-pill-gold {
+    flex: 1 1 100%;
+  }
+
+  .dash-way-item,
+  .dash-way-item.subview-tab {
+    padding: 14px 2px;
+    font-size: 0.9rem;
+  }
+
+  .rankings-table th,
+  .rankings-table td {
+    padding: 8px 4px;
+    font-size: 0.76rem;
   }
 }

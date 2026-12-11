@@ -130,6 +130,19 @@ if (hamburgerBtn && mobileDrawer) {
     mobileDrawer.setAttribute("aria-hidden", String(!isOpen));
     hamburgerBtn.setAttribute("aria-expanded", String(isOpen));
   });
+
+  document.addEventListener("click", (e) => {
+    if (!mobileDrawer.classList.contains("open")) return;
+    if (!mobileDrawer.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+      closeMobileMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mobileDrawer.classList.contains("open")) {
+      closeMobileMenu();
+    }
+  });
 }
 
 window.addEventListener("scroll", onScroll, { passive: true });
@@ -287,12 +300,12 @@ function syncCarouselButtons() {
 }
 
 if (tracksCarousel && tracksPrevBtn && tracksNextBtn) {
-  const stepPx = 440;
+  const getStepPx = () => Math.min(440, Math.max(260, Math.round(tracksCarousel.clientWidth * 0.85)));
   tracksPrevBtn.addEventListener("click", () => {
-    tracksCarousel.scrollBy({ left: -stepPx, behavior: "smooth" });
+    tracksCarousel.scrollBy({ left: -getStepPx(), behavior: "smooth" });
   });
   tracksNextBtn.addEventListener("click", () => {
-    tracksCarousel.scrollBy({ left: stepPx, behavior: "smooth" });
+    tracksCarousel.scrollBy({ left: getStepPx(), behavior: "smooth" });
   });
   tracksCarousel.addEventListener("scroll", syncCarouselButtons, { passive: true });
   window.addEventListener("resize", syncCarouselButtons);

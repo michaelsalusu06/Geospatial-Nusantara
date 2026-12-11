@@ -92,10 +92,11 @@ export class NusantaraMap {
     this.selectedPrimaryId = null;
     this.selectedCompareId = null;
 
+    const initialZoom = window.innerWidth <= 768 ? 4 : INDONESIA_ZOOM;
     this.map = L.map(containerId, {
       center: INDONESIA_CENTER,
-      zoom: INDONESIA_ZOOM,
-      minZoom: 4,
+      zoom: initialZoom,
+      minZoom: 3,
       maxZoom: 9,
       zoomControl: true,
       keyboard: false,
@@ -409,7 +410,8 @@ export class NusantaraMap {
   }
 
   resetView() {
-    this.map.setView(INDONESIA_CENTER, INDONESIA_ZOOM, { animate: true });
+    const targetZoom = window.innerWidth <= 768 ? 4 : INDONESIA_ZOOM;
+    this.map.setView(INDONESIA_CENTER, targetZoom, { animate: true });
   }
 
   updateLegend() {

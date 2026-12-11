@@ -10,7 +10,7 @@ import {
   formatMetricValue,
   formatYoY,
 } from "./api.js";
-import { NusantaraMap } from "./map.js?v=3";
+import { NusantaraMap } from "./map.js?v=4";
 import { TrendChart } from "./charts.js";
 
 const state = {

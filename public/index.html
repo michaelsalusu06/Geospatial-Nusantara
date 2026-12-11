@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nusantara Land &amp; Climate Explorer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+
+  <link rel="stylesheet" href="/css/map.css?v=27" />
+  <link rel="stylesheet" href="/css/styles.css?v=37" />
+</head>
+<body class="page-home-active">
+  <!-- ===================================================================== -->
+  <!-- Global Top Navigation Bar (Eco-Set inspired)                          -->
+  <!-- ===================================================================== -->
+  <header class="site-nav" id="site-nav">
+    <div class="site-nav-inner">
+      <button type="button" class="nav-brand" data-page="home" aria-label="Nusantara Homepage">
+        <svg class="nav-brand-logo" viewBox="0 0 36 28" width="24" height="19" fill="currentColor" aria-hidden="true">
+          <path d="M2 26L17 4h6v18H2z" />
+          <rect x="26" y="16" width="8" height="10" rx="1" />
+        </svg>
+        <span class="nav-brand-name">Nusantara</span>
+      </button>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <button type="button" class="nav-link active" data-page="home">Homepage</button>
+        <button type="button" class="nav-link" data-page="about">About</button>
+        <button type="button" class="nav-link" data-page="dashboard">Dashboard</button>
+        <button type="button" class="nav-link" data-page="api">API &amp; Data</button>
+        <button type="button" class="nav-link" data-page="methodology">Methodology</button>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
+    <button type="button" class="mobile-nav-link active" data-page="home">Homepage</button>
+    <button type="button" class="mobile-nav-link" data-page="about">About</button>
+    <button type="button" class="mobile-nav-link" data-page="dashboard">Dashboard</button>
+    <button type="button" class="mobile-nav-link" data-page="api">API &amp; Data</button>
+    <button type="button" class="mobile-nav-link" data-page="methodology">Methodology</button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 1: HOMEPAGE (Eco-Set Hero + NORD Monochrome Mountain Backdrop)   -->
+  <!-- ===================================================================== -->
+  <main class="page-view" id="view-home">
+    <!-- Full-Viewport Hero -->
+    <section class="hero-stage" aria-label="Nusantara Land & Climate Explorer">
+      <!-- Monochrome Mountain & Treeline Background -->
+      <div class="hero-bg-art" aria-hidden="true">
+        <img src="/img/overview-mountains.jpg" alt="" class="hero-bg-img" decoding="async" fetchpriority="high" />
+      </div>
+
+      <!-- Centered Monumental Headline -->
+      <div class="hero-center" data-reveal="fade-up">
+        <h1 class="hero-headline">
+          See Indonesia&rsquo;s<br />Land More Clearly
+        </h1>
+      </div>
+
+      <!-- Minimal Bottom Band -->
+      <div class="hero-bottom-band">
+        <div class="hero-bottom-left" aria-hidden="true"></div>
+
+        <div class="hero-bottom-center" data-reveal="fade-up" data-reveal-delay="180">
+          <p class="hero-lead-copy">
+            Nusantara is an open geospatial explorer that turns Indonesia&rsquo;s provincial
+            food, land, and water data into clear, measurable climate insight.
+          </p>
+        </div>
+
+        <div class="hero-bottom-right" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- Below-the-Fold: Evidence Over Guesswork Bento Grid -->
+    <section class="home-editorial" id="home-editorial">
+      <div class="container">
+        <div class="bento-header" data-reveal="fade-up">
+          <h2 class="bento-title">Evidence Over Guesswork</h2>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Tile 1: Tall Portrait Rainforest Photo -->
+          <div class="bento-tile bento-photo-tall" data-reveal="scale" data-reveal-delay="0">
+            <img src="/img/bento-forest.jpg" alt="Sunlit Indonesian tropical rainforest emergent tree" loading="lazy" />
+          </div>
+
+          <!-- Tile 2: Warm Yellow Mission Card -->
+          <article class="bento-tile bento-mission" data-reveal="fade-up" data-reveal-delay="70">
+            <span class="bento-eyebrow">Mission</span>
+            <div class="bento-card-bottom">
+              <h3>Open Climate Intelligence</h3>
+              <p>
+                Turn ten years of provincial food, land, and water data (2015&ndash;2024) into open,
+                evidence-based climate intelligence across all 34 Indonesian provinces.
+              </p>
+            </div>
+          </article>
+
+          <!-- Tile 3: Crisp White Purpose Card -->
+          <article class="bento-tile bento-purpose" data-reveal="fade-up" data-reveal-delay="140">
+            <span class="bento-eyebrow">Purpose</span>
+            <div class="bento-card-bottom">
+              <h3>Transparent Decisions</h3>
+              <p>
+                Empower policymakers, analysts, and conservation teams to monitor tree cover loss,
+                CO&#8322; emissions, restoration priority, and water stress transparently.
+              </p>
+            </div>
+          </article>
+
+          <!-- Tile 4: White Nusantara Brand Card -->
+          <article class="bento-tile bento-brand" data-reveal="fade-up" data-reveal-delay="180">
+            <div class="bento-brand-top">
+              <div class="bento-wordmark">
+                <svg viewBox="0 0 36 28" width="24" height="19" fill="currentColor" aria-hidden="true">
+                  <path d="M2 26L17 4h6v18H2z" />
+                  <rect x="26" y="16" width="8" height="10" rx="1" />
+                </svg>
+                <span>NUSANTARA</span>
+              </div>
+              <p>
+                Environmental intelligence for a changing archipelago, built for a clearer understanding
+                of Indonesia&rsquo;s forests, carbon, and watersheds.
+              </p>
+            </div>
+          </article>
+
+          <!-- Tile 5: Extended Wide Landscape Canopy Leaves Photo -->
+          <div class="bento-tile bento-photo-wide" data-reveal="scale" data-reveal-delay="240">
+            <img src="/img/bento-canopy.jpg" alt="Sunlit translucent green tropical leaves against clear blue sky" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ABOUT SECTION (Directly below Bento Grid — Cinematic Forest Band)   -->
+    <!-- =================================================================== -->
+    <section class="about-cinema" id="home-about" aria-label="About Nusantara Land & Climate Explorer">
+      <div class="about-cinema-bg" aria-hidden="true">
+        <img src="/img/about-forest-cinema.jpg" alt="" class="about-cinema-img" loading="lazy" />
+      </div>
+
+      <div class="about-cinema-inner">
+        <!-- Top Row: Left bracket tag + Right indented editorial statement -->
+        <div class="about-cinema-top">
+          <div data-reveal="fade-up">
+            <span class="cinema-bracket">[ About Nusantara ]</span>
+          </div>
+          <div class="cinema-statement" data-reveal="fade-up" data-reveal-delay="100">
+            <p>
+              Environmental data that stays locked in static reports can&rsquo;t guide action.
+              Nusantara turns ten years of Indonesia&rsquo;s provincial land, forest, and water
+              evidence into one open, interactive workspace, built to be explored, compared,
+              and verified.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom 3-Column Architectural Strip: How Nusantara is Different | What Nusantara Does | User Benefits -->
+        <div class="about-cinema-grid">
+          <article class="cinema-col" data-reveal="fade-up" data-reveal-delay="0">
+            <div class="cinema-col-head">
+              <span class="cinema-col-label">How Nusantara<br />is different</span>
+              <span class="cinema-pill">Open + Swappable</span>
+            </div>
+            <div class="cinema-col-body">
+              <h3>Zero Black Boxes</h3>
+              <p>
+                Built on standard <code>ISO 3166-2:ID</code> province codes and a lean FastAPI backend.
+                Swap in Global Forest Watch or BPS datasets in minutes with zero lock-in.
+              </p>
+            </div>
+          </article>
+
+          <article class="cinema-col" data-reveal="fade-up" data-reveal-delay="100">
+            <div class="cinema-col-head">
+              <span class="cinema-col-label">What Nusantara<br />actually does</span>
+              <span class="cinema-pill">34 Provinces &middot; 10 Yrs</span>
+            </div>
+            <div class="cinema-col-body">
+              <h3>Map, Rank &amp; Compare</h3>
+              <p>
+                Transforms 2015&ndash;2024 food, land, and water data into an interactive shaded relief
+                choropleth, timelapse player, national rankings, 10 year trendlines, and filtered CSV exports.
+              </p>
+            </div>
+          </article>
+
+          <article class="cinema-col" data-reveal="fade-up" data-reveal-delay="200">
+            <div class="cinema-col-head">
+              <span class="cinema-col-label">How Nusantara benefits<br />its users</span>
+              <span class="cinema-pill">Policy + Research</span>
+            </div>
+            <div class="cinema-col-body">
+              <h3>Decisions in Seconds</h3>
+              <p>
+                Equips policymakers, NGOs, and researchers to spot deforestation surges, prioritize
+                nature based solutions, and benchmark two provinces side by side without spreadsheet friction.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Page 2: 3-Column Editorial Principles Spread + What It Tracks -->
+    <section class="story-spread-section" aria-label="Design Principles and Story">
+      <div class="container">
+        <div class="story-spread">
+          <!-- Left Column: Bold Headline + 4 Yellow-Dot Hairline Points -->
+          <div class="story-col-left" data-reveal="fade-up" data-reveal-delay="0">
+            <div>
+              <h2 class="story-headline">
+                We Didn&rsquo;t Build Another Static Report. We Built A Lens for Indonesia&rsquo;s Land.
+              </h2>
+            </div>
+
+            <ul class="story-points">
+              <li>Evidence linked directly to national rankings &amp; 10 year trends</li>
+              <li>Standard ISO 3166-2:ID province codes for seamless dataset updates</li>
+              <li>Lightweight FastAPI backend and static GeoJSON for fast map loading</li>
+              <li>Four food, land &amp; water lenses across all 34 provinces</li>
+            </ul>
+          </div>
+
+          <!-- Center Column: Rounded Portrait Photo -->
+          <div class="story-col-media" data-reveal="scale" data-reveal-delay="100">
+            <img
+              src="/img/about-story-portrait.jpg"
+              alt="Sunlit deep-emerald Indonesian tropical rainforest foliage"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- Right Column: Editorial Narrative (no "Read our story" button) -->
+          <div class="story-col-right" data-reveal="fade-up" data-reveal-delay="180">
+            <p>
+              It started with a simple question: why does sub-national environmental data across
+              Indonesia still live scattered in dense statistical tables and static PDFs? From
+              carbon rich peatlands in Sumatra and Kalimantan to water stressed basins in Java and
+              Bali, decisionmakers need clarity they can inspect in seconds.
+            </p>
+            <p>
+              Nusantara turns those tables into a living spatial ledger. Every province can be
+              mapped across time, ranked nationally, compared side by side, and exported as clean
+              CSV, structured so Global Forest Watch, Aqueduct, or BPS/KLHK
+              datasets drop straight in without rewriting a line of code.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Page 3: Horizontal Indicator Carousel ("What It Tracks") -->
+    <section class="values-carousel-section" aria-label="Tracked Indicators">
+      <div class="values-carousel-layout">
+        <!-- Left Intro Column -->
+        <div class="values-left" data-reveal="fade-up">
+          <div class="values-left-top">
+            <span class="story-bracket">[ What Nusantara Tracks ]</span>
+            <h2 class="values-headline">The Four Lenses<br />Behind The Map</h2>
+            <button type="button" class="values-cta-btn" data-page="dashboard" data-subview="map">
+              <span class="values-cta-dot" aria-hidden="true"></span>
+              <span>Explore dashboard</span>
+            </button>
+          </div>
+
+          <div class="values-arrows" aria-label="Scroll indicator cards">
+            <button type="button" class="carousel-arrow-btn" id="tracks-prev-btn" aria-label="Previous indicator" disabled>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+            </button>
+            <button type="button" class="carousel-arrow-btn" id="tracks-next-btn" aria-label="Next indicator">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Horizontal Card Track -->
+        <div class="values-track-wrap" data-reveal="fade-up" data-reveal-delay="120">
+          <div class="values-track" id="tracks-carousel">
+            <!-- Card 1: Tree Cover Loss -->
+            <button type="button" class="value-card" data-jump-metric="tree_cover_loss_ha">
+              <div class="value-emblem" aria-hidden="true">
+                <svg viewBox="0 0 120 120" width="96" height="96" fill="none">
+                  <line x1="60" y1="22" x2="60" y2="56" stroke="#252c1f" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="60" cy="20" r="6" fill="#252c1f" />
+                  <path d="M56 54C38 54 34 40 36 30C47 30 56 38 56 54Z" fill="#e6cf6e" />
+                  <path d="M64 54C82 54 86 40 84 30C73 30 64 38 64 54Z" fill="#252c1f" />
+                  <path d="M52 84C34 86 24 72 24 60C38 60 50 68 52 84Z" fill="#252c1f" />
+                  <path d="M68 84C86 86 96 72 96 60C82 60 70 68 68 84Z" fill="#e6cf6e" />
+                  <circle cx="60" cy="76" r="11" fill="#252c1f" />
+                </svg>
+              </div>
+              <h3>Tree Cover Loss</h3>
+              <p>Tracks annual gross canopy loss in hectares across Indonesia&rsquo;s forest frontiers and fire years.</p>
+            </button>
+
+            <!-- Card 2: Estimated CO2 Emissions -->
+            <button type="button" class="value-card" data-jump-metric="carbon_emissions_mt">
+              <div class="value-emblem" aria-hidden="true">
+                <svg viewBox="0 0 120 120" width="96" height="96" fill="none">
+                  <path d="M44 36A28 28 0 0 0 36 74" stroke="#252c1f" stroke-width="5" stroke-linecap="round" />
+                  <path d="M76 36A28 28 0 0 1 84 74" stroke="#252c1f" stroke-width="5" stroke-linecap="round" />
+                  <path d="M48 86A28 28 0 0 0 72 86" stroke="#252c1f" stroke-width="5" stroke-linecap="round" />
+                  <circle cx="60" cy="30" r="14" fill="#252c1f" />
+                  <circle cx="36" cy="74" r="14" fill="#252c1f" />
+                  <circle cx="84" cy="74" r="14" fill="#252c1f" />
+                  <circle cx="60" cy="60" r="9" fill="#e6cf6e" />
+                </svg>
+              </div>
+              <h3>Estimated CO&#8322; Emissions</h3>
+              <p>Measures megatons of CO&#8322;e from canopy loss and peatland disturbance for FOLU Net Sink tracking.</p>
+            </button>
+
+            <!-- Card 3: Restoration Priority Score -->
+            <button type="button" class="value-card" data-jump-metric="restoration_priority_score">
+              <div class="value-emblem" aria-hidden="true">
+                <svg viewBox="0 0 120 120" width="96" height="96" fill="none">
+                  <path d="M26 88V64C26 56 32 50 40 50V88H26Z" fill="#252c1f" />
+                  <path d="M48 88V48C48 40 54 34 62 34V88H48Z" fill="#252c1f" />
+                  <path d="M70 88V36C70 28 76 22 84 22V88H70Z" fill="#e6cf6e" />
+                  <circle cx="92" cy="40" r="7" fill="#252c1f" />
+                </svg>
+              </div>
+              <h3>Restoration Priority</h3>
+              <p>A 0&ndash;100 nature based solutions index balancing carbon potential, biodiversity, and degradation urgency.</p>
+            </button>
+
+            <!-- Card 4: Water Stress Index -->
+            <button type="button" class="value-card" data-jump-metric="water_stress_index">
+              <div class="value-emblem" aria-hidden="true">
+                <svg viewBox="0 0 120 120" width="96" height="96" fill="none">
+                  <path d="M60 22C60 22 34 52 34 70C34 84.36 45.64 96 60 96C74.36 96 86 84.36 86 70C86 52 60 22 60 22Z" fill="#252c1f" />
+                  <circle cx="60" cy="70" r="12" fill="#e6cf6e" />
+                  <path d="M22 72C22 58 28 46 36 38" stroke="#e6cf6e" stroke-width="4.5" stroke-linecap="round" />
+                  <path d="M98 72C98 58 92 46 84 38" stroke="#252c1f" stroke-width="4.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <h3>Water Stress Index</h3>
+              <p>Tracks basin withdrawal pressure against renewable surface and groundwater supply on a 0&ndash;5 scale.</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- DASHBOARD SECTION (Split-Screen: Dark Olive Left + Full-Bleed Map)  -->
+    <!-- =================================================================== -->
+    <section class="dash-split" id="home-dashboard" aria-label="Interactive Dashboard">
+      <!-- Left Dark-Olive Control & 3-Way Switcher Column -->
+      <div class="dash-split-left">
+        <div class="dash-left-head" data-reveal="fade-up">
+          <h2 class="dash-headline">One Archipelago.<br />Three Ways In.</h2>
+          <p class="dash-subcopy">
+            Explore 34 Indonesian provinces across 2015&ndash;2024. Switch views below, scrub observation years, or export the active table.
+          </p>
+        </div>
+
+        <!-- Compact Dark-Surface Live Controls -->
+        <div class="dash-controls-stack" data-reveal="fade-up" data-reveal-delay="90">
+          <!-- National Headline KPI -->
+          <div class="dash-national-bar" id="national-kpi" aria-live="polite">
+            <span class="dash-national-label" id="national-kpi-label">National Total (2024)</span>
+            <div class="dash-national-values">
+              <strong id="national-kpi-value">&mdash;</strong>
+              <span class="yoy-badge neutral" id="national-kpi-yoy">&mdash;</span>
+            </div>
+          </div>
+
+          <!-- Indicator Dropdown -->
+          <div class="dash-field">
+            <label for="metric-select" class="dash-field-label">Indicator</label>
+            <select id="metric-select" class="dash-select">
+              <option value="tree_cover_loss_ha">Tree Cover Loss (ha)</option>
+              <option value="carbon_emissions_mt">CO&#8322; Emissions (Mt CO&#8322;e)</option>
+              <option value="restoration_priority_score">Restoration Priority (0&ndash;100)</option>
+              <option value="water_stress_index">Water Stress Index (0&ndash;5)</option>
+            </select>
+          </div>
+
+          <!-- Year Slider + Timelapse -->
+          <div class="dash-field">
+            <div class="dash-year-head">
+              <label for="year-slider" class="dash-field-label">Observation Year</label>
+              <span id="year-display" class="dash-year-badge">2024</span>
+            </div>
+            <div class="year-row">
+              <button id="play-pause-btn" class="play-btn" type="button" aria-label="Play timelapse" title="Play / Pause 2015–2024 timelapse">
+                <svg id="play-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4" /></svg>
+                <svg id="pause-icon" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" class="hidden" aria-hidden="true"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
+              </button>
+              <span class="dash-bound">2015</span>
+              <input id="year-slider" type="range" min="2015" max="2024" step="1" value="2024" aria-label="Select year" />
+              <span class="dash-bound">2024</span>
+            </div>
+          </div>
+
+          <!-- Compact Utility Actions -->
+          <div class="dash-util-row">
+            <button id="compare-toggle-btn" class="dash-pill-btn" type="button" aria-pressed="false">
+              <span id="compare-toggle-label">Compare: Off</span>
+            </button>
+            <button id="reset-view-btn" class="dash-pill-btn" type="button" title="Reset map view to all of Indonesia">
+              Reset View
+            </button>
+            <button id="export-csv-btn" class="dash-pill-btn dash-pill-gold" type="button" title="Download current filtered view as CSV">
+              Export CSV
+            </button>
+          </div>
+
+          <!-- Error Banner -->
+          <div id="error-banner" class="error-banner hidden" role="alert">
+            <span id="error-message">Unable to load data.</span>
+            <button id="error-dismiss-btn" class="error-dismiss" type="button" aria-label="Dismiss error">&times;</button>
+          </div>
+        </div>
+
+        <!-- 01 / 02 / 03 Interactive Switcher (Exact Eco-Set Style) -->
+        <div class="dash-ways-list" role="tablist" aria-label="Dashboard modes" data-reveal="fade-up" data-reveal-delay="160">
+          <button type="button" class="dash-way-item subview-tab active" data-subview="map" role="tab" aria-selected="true">
+            <span class="way-num">01</span>
+            <span class="way-label">Interactive Map</span>
+            <span class="way-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+          <button type="button" class="dash-way-item subview-tab" data-subview="profiles" role="tab" aria-selected="false">
+            <span class="way-num">02</span>
+            <span class="way-label">Province Profiles</span>
+            <span class="way-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+          <button type="button" class="dash-way-item subview-tab" data-subview="compare" role="tab" aria-selected="false">
+            <span class="way-num">03</span>
+            <span class="way-label">Compare Provinces</span>
+            <span class="way-arrow" aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Full-Bleed Live Interactive Stage -->
+      <div class="dash-split-right">
+        <div class="workspace dash-stage-workspace" id="workspace">
+          <!-- Full-Bleed Interactive Map -->
+          <section class="map-card dash-map-card" aria-label="Indonesia provincial choropleth map">
+            <div class="map-section">
+              <div id="map" class="map-canvas"></div>
+
+              <!-- Sidebar Collapse / Expand Toggle -->
+              <button
+                type="button"
+                id="dash-sidebar-toggle"
+                class="dash-sidebar-toggle"
+                aria-expanded="true"
+                aria-label="Hide dashboard sidebar"
+                title="Hide sidebar"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <line x1="9" y1="4" x2="9" y2="20" />
+                  <polyline class="sidebar-chevron" points="15 9 12 12 15 15" />
+                </svg>
+              </button>
+
+              <!-- Floating Search Pill -->
+              <div class="map-search">
+                <div class="search-wrapper">
+                  <input
+                    id="province-search"
+                    type="search"
+                    class="search-input"
+                    placeholder="Search for a province or region"
+                    autocomplete="off"
+                  />
+                  <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+                  <ul id="search-results" class="search-dropdown hidden" role="listbox"></ul>
+                </div>
+              </div>
+
+              <div id="compare-hint" class="map-compare-hint hidden">
+                Compare Mode: click a 2nd province or choose one in the drawer.
+              </div>
+
+              <div id="map-loader" class="loading-overlay hidden" aria-live="polite">
+                <div class="spinner"></div>
+                <span>Loading geospatial data&hellip;</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Floating Dark-Glass Detail Drawer / Full Profiles Panel -->
+          <aside class="side-panel dash-side-panel" aria-label="Province details and trend analysis">
+            <div id="panel-loader" class="loading-overlay hidden" aria-live="polite">
+              <div class="spinner"></div>
+              <span>Fetching province profile&hellip;</span>
+            </div>
+
+            <!-- 02: National Overview & Rankings Leaderboard -->
+            <div id="overview-panel" class="panel-content">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">02 &middot; Provincial Leaderboard</span>
+                  <h2 id="overview-metric-title">Tree Cover Loss</h2>
+                </div>
+                <span class="pill" id="overview-year-pill">2024</span>
+              </div>
+              <p id="overview-metric-desc" class="panel-desc">
+                Click any province below to zoom in and inspect its 2015&ndash;2024 trend curve and national ranking.
+              </p>
+
+              <div class="rankings-card">
+                <div class="rankings-header">
+                  <h3>Highest Ranked Provinces</h3>
+                  <span class="rankings-hint">Click row to inspect</span>
+                </div>
+                <div class="rankings-table-wrap">
+                  <table class="rankings-table">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Province</th>
+                        <th class="num">Value</th>
+                        <th class="num">YoY</th>
+                      </tr>
+                    </thead>
+                    <tbody id="top-provinces-body">
+                      <tr><td colspan="4" class="muted">Loading rankings&hellip;</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Province Drill-Down & Side-by-Side Comparison Drawer -->
+            <div id="detail-panel" class="panel-content hidden">
+              <div class="panel-header">
+                <div>
+                  <div class="province-meta-row">
+                    <span class="eyebrow" id="detail-region">Sumatra</span>
+                    <span class="code-tag" id="detail-iso">ID-RI</span>
+                  </div>
+                  <h2 id="detail-name">Riau</h2>
+                  <p class="province-submeta" id="detail-area">Land area: 87,024 km&sup2;</p>
+                </div>
+                <button id="close-detail-btn" class="btn-ghost" type="button" title="Close province drawer" aria-label="Close province drawer">&times;</button>
+              </div>
+
+              <div class="kpi-grid">
+                <div class="kpi-card">
+                  <span class="kpi-label" id="kpi-value-label">2024 Value</span>
+                  <strong class="kpi-value" id="kpi-current-value">&mdash;</strong>
+                  <span class="kpi-unit" id="kpi-unit">ha</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">YoY Change</span>
+                  <strong class="kpi-value" id="kpi-yoy-value">&mdash;</strong>
+                  <span class="kpi-unit" id="kpi-yoy-sub">vs prior year</span>
+                </div>
+                <div class="kpi-card">
+                  <span class="kpi-label">National Rank</span>
+                  <strong class="kpi-value" id="kpi-rank-value">&mdash;</strong>
+                  <span class="kpi-unit" id="kpi-rank-sub">of 34 provinces</span>
+                </div>
+              </div>
+
+              <div class="compare-box">
+                <div class="compare-box-header">
+                  <label for="compare-select" class="tool-label">Side-by-Side Comparison</label>
+                  <button id="clear-compare-btn" class="link-btn hidden" type="button">Clear</button>
+                </div>
+                <select id="compare-select" class="tool-select">
+                  <option value="">Select a 2nd province to compare&hellip;</option>
+                </select>
+                <div id="compare-summary" class="compare-summary hidden">
+                  <div class="compare-pill">
+                    <span class="swatch primary"></span>
+                    <div class="compare-pill-text">
+                      <strong id="cmp-a-name">&mdash;</strong>
+                      <span id="cmp-a-stats">&mdash;</span>
+                    </div>
+                  </div>
+                  <div class="compare-pill">
+                    <span class="swatch secondary"></span>
+                    <div class="compare-pill-text">
+                      <strong id="cmp-b-name">&mdash;</strong>
+                      <span id="cmp-b-stats">&mdash;</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chart-card">
+                <div class="chart-header">
+                  <h3 id="chart-title">2015&ndash;2024 Trend</h3>
+                  <span class="chart-unit" id="chart-unit">ha</span>
+                </div>
+                <div class="chart-container">
+                  <canvas id="trend-chart"></canvas>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- API & OPEN DATA SECTION (Directly below Dashboard)                  -->
+    <!-- =================================================================== -->
+    <section class="home-api-section" id="home-api" aria-label="API & Open Data">
+      <div class="container api-page-container">
+        <!-- Top Rectangular Header Banner -->
+        <div class="api-hero-rect card" data-reveal="fade-up">
+          <div class="api-hero-rect-copy">
+            <span class="api-eyebrow">OPEN ENDPOINTS &amp; DATA SCHEMA</span>
+            <h2>API &amp; Open Data</h2>
+            <p>
+              Public, read-only REST endpoints for Indonesia&rsquo;s provincial food, land, and water indicators (2015&ndash;2024).
+              Query national summaries, inspect 10-year provincial time series, or download clean CSV tables directly with no API key required.
+            </p>
+          </div>
+          <div class="editorial-header-actions">
+            <a class="about-btn-primary" href="/docs" target="_blank" rel="noopener">
+              <span>Open Swagger UI (/docs)</span>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
+            </a>
+          </div>
+        </div>
+
+      <!-- Equal-Size 2x2 API Endpoint Cards -->
+      <div class="api-bento-grid">
+        <article class="api-bento-card api-bento-yellow" data-reveal="fade-up" data-reveal-delay="0">
+          <div class="api-bento-body">
+            <span class="api-bento-eyebrow">NATIONAL OVERVIEW</span>
+            <h2>Provincial Summary</h2>
+            <p>Returns national totals or averages, choropleth thresholds, and ranked values across all 34 provinces.</p>
+          </div>
+          <div class="api-bento-foot">
+            <button type="button" class="api-action-link" data-try-endpoint="/api/summary?year=2024&metric=tree_cover_loss_ha">Run Live Request</button>
+          </div>
+        </article>
+
+        <article class="api-bento-card api-bento-white" data-reveal="fade-up" data-reveal-delay="80">
+          <div class="api-bento-body">
+            <span class="api-bento-eyebrow">REGIONAL TIME SERIES</span>
+            <h2>Province Profile</h2>
+            <p>Returns provincial KPIs, national rank, and full 2015&ndash;2024 historical trends by province code.</p>
+          </div>
+          <div class="api-bento-foot">
+            <button type="button" class="api-action-link" data-try-endpoint="/api/provinces/ID-RI?year=2024&metric=tree_cover_loss_ha">Try Riau (ID-RI)</button>
+          </div>
+        </article>
+
+        <article class="api-bento-card api-bento-white" data-reveal="fade-up" data-reveal-delay="140">
+          <div class="api-bento-body">
+            <span class="api-bento-eyebrow">DATASET DOWNLOAD</span>
+            <h2>Filtered CSV Export</h2>
+            <p>Downloads a UTF-8 CSV file with provincial values, units, annual deltas, and national rankings.</p>
+          </div>
+          <div class="api-bento-foot">
+            <a class="api-action-link" href="/api/export?year=2024&metric=water_stress_index">Download Sample CSV</a>
+          </div>
+        </article>
+
+        <article class="api-bento-card api-bento-dark" data-reveal="fade-up" data-reveal-delay="200">
+          <div class="api-bento-body">
+            <span class="api-bento-eyebrow">SYSTEM UPTIME</span>
+            <h2>Service Status</h2>
+            <p>Confirms service availability, provincial coverage count, and supported observation years from 2015 to 2024.</p>
+          </div>
+          <div class="api-bento-foot">
+            <button type="button" class="api-action-link" data-try-endpoint="/api/health">Ping Health</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Live Response Inspector -->
+      <section class="api-inspector" data-reveal="fade-up">
+        <div class="api-inspector-head">
+          <div class="api-inspector-title">
+            <span class="api-eyebrow">LIVE RESPONSE PREVIEW</span>
+            <h2 class="api-preview-url" id="api-preview-url">
+              <span class="api-preview-method">GET</span>
+              <span class="api-preview-endpoint"><span class="api-preview-path" id="api-preview-path">/api/health</span><span class="api-preview-query" id="api-preview-query"></span></span>
+            </h2>
+          </div>
+          <span class="pill" id="api-preview-status">Ready</span>
+        </div>
+        <pre class="code-preview" id="api-preview-output">{
+  "status": "ok",
+  "provinces": 34,
+  "years": [2015, 2024]
+}</pre>
+      </section>
+
+      <!-- Open Data Standards & Parameters (2 Equal Cards) -->
+      <div class="api-standards-grid">
+        <article class="api-standard-card" data-reveal="fade-up" data-reveal-delay="0">
+          <span class="api-eyebrow">QUERY PARAMETERS</span>
+          <h3>Supported Indicators &amp; Time Range</h3>
+          <p>
+            All endpoints accept year (2015 to 2024) and metric parameters:
+            tree_cover_loss_ha, carbon_emissions_mt, restoration_priority_score, or water_stress_index.
+          </p>
+        </article>
+
+        <article class="api-standard-card" data-reveal="fade-up" data-reveal-delay="90">
+          <span class="api-eyebrow">OPEN DATA STANDARDS</span>
+          <h3>Standard Identifiers &amp; Read-Only Access</h3>
+          <p>
+            Provinces use standard ISO 3166-2:ID identifiers (ID-AC through ID-PA)
+            paired with WGS 84 geographic boundaries across all 34 Indonesian provinces. All endpoints provide public read-only GET access.
+          </p>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- METHODOLOGY SECTION (Stacked Click-to-Expand Deck below API & Data) -->
+    <!-- =================================================================== -->
+    <section class="home-methodology-section" id="home-methodology" aria-label="Indicators & Methodology">
+      <div class="container">
+        <div class="method-header" data-reveal="fade-up">
+          <h2 class="method-title">How The Numbers Work</h2>
+          <p class="method-subtitle">Click any stacked methodology card to inspect its formula, thresholds, and aggregation rules.</p>
+        </div>
+
+        <div class="method-stack-tray" id="method-stack" data-reveal="fade-up" data-reveal-delay="100">
+          <!-- Stacked Card 1: Tree Cover Loss -->
+          <article class="method-stack-card" data-method-card="0" role="button" tabindex="0" aria-expanded="false">
+            <div class="method-card-visual visual-olive">
+              <img
+                src="/img/method-tree-loss.jpg?v=3"
+                alt="Editorial studio photograph of a lush tropical broadleaf tree beside a freshly cut wooden tree stump and fallen leaves on olive green"
+                class="method-card-photo"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="method-card-info">
+              <div class="method-card-head">
+                <span class="method-card-meta">Land</span>
+                <h3 class="method-card-title">Tree Cover Loss &amp; Canopy Accounting</h3>
+              </div>
+              <div class="method-card-details">
+                <div class="method-card-copy">
+                  <span class="method-stat-pill">Measured in hectares (ha)</span>
+                  <p class="method-card-desc">
+                    Tracks annual gross tree cover loss in hectares across Indonesia&rsquo;s forests and
+                    agroforestry landscapes. National figures sum all 34 provinces using fixed map scales
+                    from 0 to over 100,000 hectares, keeping major El Ni&ntilde;o fire years directly
+                    comparable over time.
+                  </p>
+                </div>
+                <button type="button" class="method-cta-pill" data-jump-metric="tree_cover_loss_ha">
+                  <span class="method-cta-dot" aria-hidden="true"></span>
+                  <span>Explore Tree Cover Loss</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stacked Card 2: CO2 Emissions -->
+          <article class="method-stack-card" data-method-card="1" role="button" tabindex="0" aria-expanded="false">
+            <div class="method-card-visual visual-ochre">
+              <img
+                src="/img/method-carbon-peat.jpg?v=3"
+                alt="Editorial studio photograph of a dark tropical peat soil block beside hardwood charcoal with a delicate wisp of rising smoke on warm ochre"
+                class="method-card-photo"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="method-card-info">
+              <div class="method-card-head">
+                <span class="method-card-meta">Carbon</span>
+                <h3 class="method-card-title">Peatland &amp; CO&#8322; Emissions Estimation</h3>
+              </div>
+              <div class="method-card-details">
+                <div class="method-card-copy">
+                  <span class="method-stat-pill">Measured in Mt CO&#8322;e</span>
+                  <p class="method-card-desc">
+                    Estimates annual greenhouse gas emissions by combining gross canopy loss with provincial
+                    peatland carbon density. National totals sum all 34 provinces across fixed map bands up
+                    to 80+ megatons, highlighting key emission corridors across Sumatra and Kalimantan.
+                  </p>
+                </div>
+                <button type="button" class="method-cta-pill" data-jump-metric="carbon_emissions_mt">
+                  <span class="method-cta-dot" aria-hidden="true"></span>
+                  <span>Explore CO&#8322; Emissions</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stacked Card 3: YoY, Ranking & Spatial Join -->
+          <article class="method-stack-card" data-method-card="2" role="button" tabindex="0" aria-expanded="false">
+            <div class="method-card-visual visual-forest">
+              <img
+                src="/img/method-spatial-join.jpg?v=3"
+                alt="Editorial studio photograph of a 3D raised relief model of the Indonesian archipelago with a brushed-brass divider and ascending ranking bars on deep forest green"
+                class="method-card-photo"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="method-card-info">
+              <div class="method-card-head">
+                <span class="method-card-meta">Rankings &amp; Trends</span>
+                <h3 class="method-card-title">YoY Trends, Rankings &amp; Spatial Joins</h3>
+              </div>
+              <div class="method-card-details">
+                <div class="method-card-copy">
+                  <span class="method-stat-pill">All 34 provinces, 2015&ndash;2024</span>
+                  <p class="method-card-desc">
+                    Year over year changes compare each province against its prior year, using 2015 as the
+                    baseline. Provinces are ranked from highest to lowest intensity and matched to simplified
+                    Indonesia boundaries using standard ISO 3166-2:ID codes so official datasets drop straight in.
+                  </p>
+                </div>
+                <button type="button" class="method-cta-pill" data-page="dashboard" data-subview="profiles">
+                  <span class="method-cta-dot" aria-hidden="true"></span>
+                  <span>View National Rankings</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Stacked Card 4 (Expanded by Default — Crisp Sky Blue Studio Photo) -->
+          <article class="method-stack-card is-active" data-method-card="3" role="button" tabindex="0" aria-expanded="true">
+            <div class="method-card-visual visual-sky">
+              <img
+                src="/img/method-restoration-water.jpg?v=3"
+                alt="Editorial studio photograph of a young green tropical sapling sprouting from dark soil beside a clear glass of pure water and droplets on sky blue"
+                class="method-card-photo"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="method-card-info">
+              <div class="method-card-head">
+                <span class="method-card-meta">Indices</span>
+                <h3 class="method-card-title">Restoration Priority &amp; Water Stress Scoring</h3>
+              </div>
+              <div class="method-card-details">
+                <div class="method-card-copy">
+                  <span class="method-stat-pill">0&ndash;100 priority and 0&ndash;5 water stress</span>
+                  <p class="method-card-desc">
+                    Restoration Priority scores each province from 0 to 100 by weighing carbon potential,
+                    biodiversity, and land degradation. Water Stress measures total water withdrawals against
+                    available renewable supply on a 0 to 5 scale, with both indicators averaged nationally.
+                  </p>
+                </div>
+                <button type="button" class="method-cta-pill" data-jump-metric="restoration_priority_score">
+                  <span class="method-cta-dot" aria-hidden="true"></span>
+                  <span>Explore Restoration Priority</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Compact Technical Notes & Limitations -->
+        <div class="tech-notes" data-reveal="fade-up">
+          <div class="tech-notes-header">
+            <span class="tech-notes-eyebrow">TECHNICAL SPECIFICATIONS</span>
+            <h3 class="tech-notes-title">Technical Notes &amp; Limitations</h3>
+          </div>
+
+          <div class="tech-notes-grid">
+            <article class="tech-note-card">
+              <span class="tech-notes-eyebrow">CALCULATIONS</span>
+              <h4>Formulas &amp; Aggregation</h4>
+              <p>
+                Year-over-year percentage change compares each province against its prior year using
+                ((V<sub>t</sub> - V<sub>t-1</sub>) / V<sub>t-1</sub>) &times; 100, with 2015 as the baseline.
+                Tree Cover Loss and CO<sub>2</sub> Emissions aggregate nationally by Sum, while Water Stress
+                and Restoration Priority aggregate by Average across all 34 provinces.
+              </p>
+            </article>
+
+            <article class="tech-note-card">
+              <span class="tech-notes-eyebrow">GEOGRAPHIC BASELINE</span>
+              <h4>34-Province Historical Continuity</h4>
+              <p>
+                Provincial boundaries follow Indonesia&rsquo;s pre-2022 34-province ISO 3166-2:ID standard
+                rather than the 38-province Papua administrative split. This keeps 2015-2024 historical time
+                series and national rankings consistent across all ten years without structural breaks.
+              </p>
+            </article>
+
+            <article class="tech-note-card">
+              <span class="tech-notes-eyebrow">SPATIAL DATA</span>
+              <h4>Projection &amp; Rendering</h4>
+              <p>
+                Boundaries are stored as simplified static GeoJSON in standard WGS 84 (EPSG:4326) coordinates.
+                Pre-simplifying geometries allows smooth client-side choropleth rendering in Leaflet without
+                requiring a heavy GIS tile server.
+              </p>
+            </article>
+
+            <article class="tech-note-card">
+              <span class="tech-notes-eyebrow">PROVENANCE</span>
+              <h4>Baseline Dataset &amp; Interoperability</h4>
+              <p>
+                The bundled 2015-2024 dataset is a structured baseline modeled on Global Forest Watch
+                indicator schemas for demonstration and benchmarking. Because data is decoupled from the
+                codebase via ISO 3166-2:ID keys, official KLHK, BPS, or GFW exports can replace it directly.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer" data-reveal="fade-up">
+    <div class="container site-footer-inner">
+      <span>&copy; 2026 Nusantara Land &amp; Climate Explorer. All rights reserved.</span>
+      <span>Built for open environmental intelligence in Indonesia</span>
+    </div>
+  </footer>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <script type="module" src="/js/app.js?v=23"></script>
+  <script type="module" src="/js/layout.js?v=23"></script>
+</body>
+</html>

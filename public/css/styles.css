@@ -4,6 +4,8 @@
    ========================================================================== */
 
 :root {
+  color-scheme: light;
+  color-scheme: only light;
   --paper: #f6f6f1;
   --bg: #f2f2ec;
   --surface: #ffffff;
@@ -59,6 +61,7 @@ html,
 body {
   margin: 0;
   padding: 0;
+  color-scheme: only light;
   font-family: var(--font-sans);
   color: var(--text);
   background: var(--bg);

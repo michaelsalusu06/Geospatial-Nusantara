@@ -1,6 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#f6f6f1" />
-  <g transform="translate(10 15) scale(1.22)" fill="#141816">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <style>
+    .mark { fill: #141816; }
+    @media (prefers-color-scheme: dark) {
+      .mark { fill: #f6f6f1; }
+    }
+  </style>
+  <g class="mark" transform="translate(0 4)">
     <path d="M2 26L17 4h6v18H2z" />
     <rect x="26" y="16" width="8" height="10" rx="1" />
   </g>
